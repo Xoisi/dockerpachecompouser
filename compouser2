@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  web:
+    image: php:8.2-apache
+    container_name: f1booking-web
+    ports:
+      - "8282:8080"
+    volumes:
+      - /home/mario/2026LBS:/var/www/html
+    command: >
+      bash -c "echo 'Listen 8080' > /etc/apache2/ports.conf &&
+               sed -i 's/<VirtualHost \*:80>/<VirtualHost *:8080>/' /etc/apache2/sites-available/000-default.conf &&
+               a2enmod rewrite headers &&
+               docker-php-ext-install mysqli pdo_mysql &&
+               apache2-foreground"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+----
+
+version: '3.8'
+
+services:
+  web:
+    image: php:8.2-apache
+    container_name: f1booking-web
+    ports:
+      - "8282:8080"
+    volumes:
+      - /home/mario/2026LBS:/var/www/html
+    command: >
+      bash -c "echo 'Listen 8080' > /etc/apache2/ports.conf &&
+               sed -i 's/<VirtualHost \*:80>/<VirtualHost *:8080>/' /etc/apache2/sites-available/000-default.conf &&
+               a2enmod rewrite headers &&
+               docker-php-ext-install mysqli pdo_mysql &&
+               apache2-foreground"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
